@@ -145,6 +145,7 @@ public abstract class WineInstaller {
         File rootDir = rootFS.getRootDir();
         String wineBinPath = wineBin64.isFile() ? wineBin64.getPath() : wineBin.getPath();
         final String winePath = wineDir.getPath();
+        rootFS.setWinePath(winePath);
 
         final AtomicReference<WineInfo> wineInfoRef = new AtomicReference<>();
         Callback<String> debugCallback = (line) -> {
@@ -166,7 +167,7 @@ public abstract class WineInstaller {
 
         XEnvironment environment = new XEnvironment(context, rootFS);
         GuestProgramLauncherComponent guestProgramLauncherComponent = new GuestProgramLauncherComponent();
-        guestProgramLauncherComponent.setGuestExecutable(wineBinPath+" --version");
+        guestProgramLauncherComponent.setGuestExecutable((new File(wineBinPath)).getName()+" --version");
         guestProgramLauncherComponent.setTerminationCallback((status) -> {
             callback.call(wineInfoRef.get());
             ProcessHelper.removeDebugCallback(debugCallback);
